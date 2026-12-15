@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <h2>Student Course & Event Registration</h2>
+            <p>Fill out the details below to generate your formatted registration slip</p>
+        </div>
+
+        <form id="regForm" action="submit.php" method="POST" novalidate>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="e.g., Chandan R S" required>
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="usn">USN / Roll Number *</label>
+                    <input type="text" id="usn" name="usn" placeholder="e.g., 1BI24CS035" required>
+                    <small class="error-msg"></small>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required>
+                    <small class="error-msg"></small>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" required>
+                    <small class="error-msg"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department *</label>
+                    <select id="department" name="department" required>
+                        <option value="">-- Select Department --</option>
+                        <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                        <option value="Information Science & Engineering">Information Science & Engineering</option>
+                        <option value="Electronics & Communication">Electronics & Communication</option>
+                        <option value="Artificial Intelligence & ML">Artificial Intelligence & ML</option>
+                    </select>
+                    <small class="error-msg"></small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Gender *</label>
+                <div class="inline-options">
+                    <label><input type="radio" name="gender" value="Male" checked> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Technical Tracks Interested In</label>
+                <div class="inline-options">
+                    <label><input type="checkbox" name="tracks[]" value="Full-Stack Web"> Full-Stack Web</label>
+                    <label><input type="checkbox" name="tracks[]" value="AI & Machine Learning"> AI & Machine Learning</label>
+                    <label><input type="checkbox" name="tracks[]" value="Cloud & DevOps"> Cloud & DevOps</label>
+                    <label><input type="checkbox" name="tracks[]" value="Cybersecurity"> Cybersecurity</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Residential Address *</label>
+                <textarea id="address" name="address" rows="3" placeholder="Enter your full address" required></textarea>
+                <small class="error-msg"></small>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application</button>
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#regForm").on("submit", function (e) {
+                let isValid = true;
+                $(".error-msg").text("");
+
+                const name = $("#fullname").val().trim();
+                const usn = $("#usn").val().trim();
+                const email = $("#email").val().trim();
+                const phone = $("#phone").val().trim();
+                const dob = $("#dob").val();
+                const dept = $("#department").val();
+                const address = $("#address").val().trim();
+
+                if (name.length < 3) {
+                    $("#fullname").next(".error-msg").text("Enter a valid full name.");
+                    isValid = false;
+                }
+                if (usn === "") {
+                    $("#usn").next(".error-msg").text("USN is required.");
+                    isValid = false;
+                }
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    $("#email").next(".error-msg").text("Enter a valid email address.");
+                    isValid = false;
+                }
+                if (!/^\d{10}$/.test(phone)) {
+                    $("#phone").next(".error-msg").text("Enter a valid 10-digit phone number.");
+                    isValid = false;
+                }
+                if (!dob) {
+                    $("#dob").next(".error-msg").text("Please select your date of birth.");
+                    isValid = false;
+                }
+                if (dept === "") {
+                    $("#department").next(".error-msg").text("Please select a department.");
+                    isValid = false;
+                }
+                if (address.length < 5) {
+                    $("#address").next(".error-msg").text("Please enter your address.");
+                    isValid = false;
+                }
+
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

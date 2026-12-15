@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume | Chandan R S</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Chandan R S</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="resume.html" class="active">Resume</a></li>
+            <li><a href="biodata.html">Bio-data</a></li>
+        </ul>
+    </nav>
+
+    <main class="container resume-wrapper">
+        <div class="resume-header">
+            <div>
+                <h1>Chandan R S</h1>
+                <p>Bengaluru, Karnataka | +91 6364692501 | crs142005@gmail.com | github.com/Chandan-14r</p>
+            </div>
+            <button id="printBtn" class="btn primary">Print / Save PDF</button>
+        </div>
+
+        <section class="resume-section">
+            <h2>Education</h2>
+            <div class="item">
+                <div class="item-top">
+                    <strong>Bachelor of Engineering in Computer Science & Engineering</strong>
+                    <span>2024 – 2028</span>
+                </div>
+                <p>Bangalore Institute of Technology (BIT), Bengaluru | USN: 1BI24CS035 | CGPA: 9.2</p>
+            </div>
+        </section>
+
+        <section class="resume-section">
+            <h2>Technical Skills</h2>
+            <div class="skills-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="lang">Languages</button>
+                <button class="filter-btn" data-filter="web">Web & Frameworks</button>
+                <button class="filter-btn" data-filter="ai">AI & Tools</button>
+            </div>
+            <div class="skills-grid">
+                <span class="skill-tag lang">Python</span>
+                <span class="skill-tag lang">Java</span>
+                <span class="skill-tag lang">C / C++</span>
+                <span class="skill-tag lang">JavaScript</span>
+                <span class="skill-tag lang">SQL</span>
+                <span class="skill-tag web">HTML5 & CSS3</span>
+                <span class="skill-tag web">React & Angular</span>
+                <span class="skill-tag web">Node.js & Express</span>
+                <span class="skill-tag web">Spring Boot</span>
+                <span class="skill-tag ai">PyTorch & TensorFlow</span>
+                <span class="skill-tag ai">LangChain & LangGraph</span>
+                <span class="skill-tag ai">Git & Docker</span>
+            </div>
+        </section>
+
+        <section class="resume-section">
+            <h2>Projects</h2>
+            <div class="item">
+                <div class="item-top">
+                    <strong>SyncCanvas – Real-Time Collaborative Workspace</strong>
+                    <span>Node.js, Socket.io, Yjs CRDT</span>
+                </div>
+                <p>Engineered a low-latency collaborative document and drawing platform with offline IndexedDB persistence.</p>
+            </div>
+            <div class="item">
+                <div class="item-top">
+                    <strong>24MP62 – AI-Powered Research Knowledge Graph</strong>
+                    <span>Python, LangGraph, FastAPI</span>
+                </div>
+                <p>Built an automated reasoning engine to extract entities and synthesize relationships across academic papers.</p>
+            </div>
+            <div class="item">
+                <div class="item-top">
+                    <strong>CareCompanion Guardian (Nurture AI)</strong>
+                    <span>Computer Vision, NLP</span>
+                </div>
+                <p>Developed an elderly care assistant featuring real-time fall detection and conversational voice alerts.</p>
+            </div>
+        </section>
+
+        <section class="resume-section">
+            <h2>Achievements & Certifications</h2>
+            <ul class="clean-list">
+                <li>Handshake AI Fellow – Web Search Evaluation & Prompt Engineering (2026)</li>
+                <li>Finalist / Participant – Tech4Bharat Hackathon (GAVS & RVCE) and Adobe University Hackathon</li>
+                <li>Google Cloud Arcade Facilitator Program Participant</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Chandan R S | Resume Page</p>
+    </footer>
+</body>
+</html>

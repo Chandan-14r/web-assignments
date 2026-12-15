@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: assignment1-portfolio
+    runtime: static
+    staticPublishPath: ./Assignment1-Portfolio
+
+  - type: web
+    name: assignment2-registration
+    runtime: docker
+    dockerfilePath: ./Assignment2-Registration/Dockerfile
+    dockerContext: ./Assignment2-Registration
+    plan: free
