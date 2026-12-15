@@ -8,136 +8,348 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
 <body>
-    <div class="form-container">
-        <div class="form-header">
-            <h2>Student Course & Event Registration</h2>
-            <p>Fill out the details below to generate your formatted registration slip</p>
+    <main class="form-container">
+        <header class="form-header">
+            <div class="header-top">
+                <div>
+                    <span class="portal-badge">Academic Portal 2026</span>
+                    <h2>Student Course &amp; Event Registration</h2>
+                    <p>Fill out your details below to generate an instant verification slip</p>
+                </div>
+                <div class="progress-badge" aria-live="polite">
+                    <span id="progressCount">0 / 7</span> required
+                </div>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <span class="draft-status" id="draftStatus">Draft auto-save enabled</span>
+            <div class="toolbar-actions">
+                <button type="button" class="tool-btn" id="fillSampleBtn">Fill Sample Data</button>
+                <button type="button" class="tool-btn tool-btn-danger" id="clearFormBtn">Clear Form</button>
+            </div>
         </div>
 
         <form id="regForm" action="submit.php" method="POST" novalidate>
             <div class="grid-2">
                 <div class="form-group">
-                    <label for="fullname">Full Name *</label>
-                    <input type="text" id="fullname" name="fullname" placeholder="e.g., Chandan R S" required>
-                    <small class="error-msg"></small>
+                    <label for="fullname">Full Name <span class="req">*</span></label>
+                    <input type="text" id="fullname" name="fullname" placeholder="e.g., Chandan R S" autocomplete="name" required>
+                    <small class="error-msg" aria-live="polite"></small>
                 </div>
 
                 <div class="form-group">
-                    <label for="usn">USN / Roll Number *</label>
-                    <input type="text" id="usn" name="usn" placeholder="e.g., 1BI24CS035" required>
-                    <small class="error-msg"></small>
-                </div>
-            </div>
-
-            <div class="grid-2">
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input type="email" id="email" name="email" placeholder="name@example.com" required>
-                    <small class="error-msg"></small>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Mobile Number *</label>
-                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required>
-                    <small class="error-msg"></small>
+                    <label for="usn">USN / Roll Number <span class="req">*</span></label>
+                    <input type="text" id="usn" name="usn" placeholder="e.g., 1BI24CS035" maxlength="20" required>
+                    <small class="error-msg" aria-live="polite"></small>
                 </div>
             </div>
 
             <div class="grid-2">
                 <div class="form-group">
-                    <label for="dob">Date of Birth *</label>
+                    <label for="email">Email Address <span class="req">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="name@example.com" autocomplete="email" required>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Mobile Number <span class="req">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" inputmode="numeric" maxlength="10" required>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="dob">Date of Birth <span class="req">*</span></label>
                     <input type="date" id="dob" name="dob" required>
-                    <small class="error-msg"></small>
+                    <small class="error-msg" aria-live="polite"></small>
                 </div>
 
                 <div class="form-group">
-                    <label for="department">Department *</label>
+                    <label for="department">Department <span class="req">*</span></label>
                     <select id="department" name="department" required>
                         <option value="">-- Select Department --</option>
-                        <option value="Computer Science & Engineering">Computer Science & Engineering</option>
-                        <option value="Information Science & Engineering">Information Science & Engineering</option>
-                        <option value="Electronics & Communication">Electronics & Communication</option>
-                        <option value="Artificial Intelligence & ML">Artificial Intelligence & ML</option>
+                        <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                        <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+                        <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                        <option value="Artificial Intelligence & ML">Artificial Intelligence &amp; ML</option>
+                        <option value="Data Science & Engineering">Data Science &amp; Engineering</option>
                     </select>
-                    <small class="error-msg"></small>
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="semester">Semester</label>
+                    <select id="semester" name="semester">
+                        <option value="1st Semester">1st Semester</option>
+                        <option value="2nd Semester">2nd Semester</option>
+                        <option value="3rd Semester">3rd Semester</option>
+                        <option value="4th Semester" selected>4th Semester</option>
+                        <option value="5th Semester">5th Semester</option>
+                        <option value="6th Semester">6th Semester</option>
+                        <option value="7th Semester">7th Semester</option>
+                        <option value="8th Semester">8th Semester</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergency_phone">Emergency Contact (Optional)</label>
+                    <input type="tel" id="emergency_phone" name="emergency_phone" placeholder="10-digit guardian number" inputmode="numeric" maxlength="10">
+                    <small class="error-msg" aria-live="polite"></small>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Gender <span class="req">*</span></label>
+                    <div class="chip-group">
+                        <label class="chip-option"><input type="radio" name="gender" value="Male" checked><span>Male</span></label>
+                        <label class="chip-option"><input type="radio" name="gender" value="Female"><span>Female</span></label>
+                        <label class="chip-option"><input type="radio" name="gender" value="Other"><span>Other</span></label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Participation Mode</label>
+                    <div class="chip-group">
+                        <label class="chip-option"><input type="radio" name="mode" value="In-Person" checked><span>In-Person</span></label>
+                        <label class="chip-option"><input type="radio" name="mode" value="Online"><span>Online</span></label>
+                        <label class="chip-option"><input type="radio" name="mode" value="Hybrid"><span>Hybrid</span></label>
+                    </div>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Gender *</label>
-                <div class="inline-options">
-                    <label><input type="radio" name="gender" value="Male" checked> Male</label>
-                    <label><input type="radio" name="gender" value="Female"> Female</label>
-                    <label><input type="radio" name="gender" value="Other"> Other</label>
+                <div class="label-row">
+                    <label>Technical Tracks Interested In</label>
+                    <span class="count-pill" id="trackCount">Selected: 0</span>
+                </div>
+                <div class="chip-group">
+                    <label class="chip-option"><input type="checkbox" name="tracks[]" value="Full-Stack Web"><span>Full-Stack Web</span></label>
+                    <label class="chip-option"><input type="checkbox" name="tracks[]" value="AI & Machine Learning"><span>AI &amp; Machine Learning</span></label>
+                    <label class="chip-option"><input type="checkbox" name="tracks[]" value="Cloud & DevOps"><span>Cloud &amp; DevOps</span></label>
+                    <label class="chip-option"><input type="checkbox" name="tracks[]" value="Cybersecurity"><span>Cybersecurity</span></label>
+                    <label class="chip-option"><input type="checkbox" name="tracks[]" value="UI/UX Design"><span>UI/UX Design</span></label>
                 </div>
             </div>
 
             <div class="form-group">
-                <label>Technical Tracks Interested In</label>
-                <div class="inline-options">
-                    <label><input type="checkbox" name="tracks[]" value="Full-Stack Web"> Full-Stack Web</label>
-                    <label><input type="checkbox" name="tracks[]" value="AI & Machine Learning"> AI & Machine Learning</label>
-                    <label><input type="checkbox" name="tracks[]" value="Cloud & DevOps"> Cloud & DevOps</label>
-                    <label><input type="checkbox" name="tracks[]" value="Cybersecurity"> Cybersecurity</label>
-                </div>
+                <label for="portfolio_url">GitHub / Portfolio URL (Optional)</label>
+                <input type="url" id="portfolio_url" name="portfolio_url" placeholder="https://github.com/username">
+                <small class="error-msg" aria-live="polite"></small>
             </div>
 
             <div class="form-group">
-                <label for="address">Residential Address *</label>
-                <textarea id="address" name="address" rows="3" placeholder="Enter your full address" required></textarea>
-                <small class="error-msg"></small>
+                <div class="label-row">
+                    <label for="address">Residential Address <span class="req">*</span></label>
+                    <span class="char-count" id="addressCount">0 / 250</span>
+                </div>
+                <textarea id="address" name="address" rows="3" maxlength="250" placeholder="Enter your full address" required></textarea>
+                <small class="error-msg" aria-live="polite"></small>
             </div>
 
-            <button type="submit" class="submit-btn">Submit Application</button>
+            <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
         </form>
-    </div>
+    </main>
 
     <script>
-        $(document).ready(function () {
-            $("#regForm").on("submit", function (e) {
-                let isValid = true;
+        $(function () {
+            const DRAFT_KEY = "student_reg_draft_v2";
+            const requiredIds = ["fullname", "usn", "email", "phone", "dob", "department", "address"];
+
+            function validateField(id) {
+                const $el = $("#" + id);
+                const val = ($el.val() || "").trim();
+                const $err = $el.closest(".form-group").find(".error-msg");
+                let msg = "";
+
+                switch (id) {
+                    case "fullname":
+                        if (val.length < 3) msg = "Enter at least 3 characters for full name.";
+                        break;
+                    case "usn":
+                        if (val.length < 4) msg = "Enter a valid USN / Roll Number.";
+                        break;
+                    case "email":
+                        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) msg = "Enter a valid email address.";
+                        break;
+                    case "phone":
+                        if (!/^\d{10}$/.test(val)) msg = "Enter a valid 10-digit phone number.";
+                        break;
+                    case "dob":
+                        if (!val) msg = "Please select your date of birth.";
+                        break;
+                    case "department":
+                        if (!val) msg = "Please select a department.";
+                        break;
+                    case "address":
+                        if (val.length < 5) msg = "Please enter at least 5 characters for your address.";
+                        break;
+                    case "emergency_phone":
+                        if (val && !/^\d{10}$/.test(val)) msg = "Emergency contact must be 10 digits.";
+                        break;
+                    case "portfolio_url":
+                        if (val && !/^https?:\/\/.+/i.test(val)) msg = "URL must start with http:// or https://";
+                        break;
+                }
+
+                $err.text(msg);
+                $el.toggleClass("input-invalid", msg !== "");
+                $el.toggleClass("input-valid", msg === "" && val !== "");
+                return msg === "";
+            }
+
+            function updateProgress() {
+                let validCount = 0;
+                requiredIds.forEach(function (id) {
+                    const $el = $("#" + id);
+                    const val = ($el.val() || "").trim();
+                    let ok = false;
+                    if (id === "fullname") ok = val.length >= 3;
+                    else if (id === "usn") ok = val.length >= 4;
+                    else if (id === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+                    else if (id === "phone") ok = /^\d{10}$/.test(val);
+                    else if (id === "dob") ok = Boolean(val);
+                    else if (id === "department") ok = Boolean(val);
+                    else if (id === "address") ok = val.length >= 5;
+                    if (ok) validCount++;
+                });
+
+                const pct = Math.round((validCount / requiredIds.length) * 100);
+                $("#progressCount").text(validCount + " / " + requiredIds.length);
+                $("#progressFill").css("transform", "scaleX(" + (pct / 100) + ")");
+                $("#progressBar").attr("aria-valuenow", pct);
+            }
+
+            function updateTrackCount() {
+                const count = $('input[name="tracks[]"]:checked').length;
+                $("#trackCount").text("Selected: " + count);
+            }
+
+            function updateAddressCount() {
+                const len = ($("#address").val() || "").length;
+                $("#addressCount").text(len + " / 250");
+            }
+
+            function saveDraft() {
+                const draft = {
+                    fullname: $("#fullname").val(),
+                    usn: $("#usn").val(),
+                    email: $("#email").val(),
+                    phone: $("#phone").val(),
+                    dob: $("#dob").val(),
+                    department: $("#department").val(),
+                    semester: $("#semester").val(),
+                    emergency_phone: $("#emergency_phone").val(),
+                    portfolio_url: $("#portfolio_url").val(),
+                    address: $("#address").val(),
+                    gender: $('input[name="gender"]:checked').val(),
+                    mode: $('input[name="mode"]:checked').val(),
+                    tracks: $('input[name="tracks[]"]:checked').map(function () { return this.value; }).get()
+                };
+                try {
+                    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+                    $("#draftStatus").text("Draft saved locally");
+                } catch (e) {}
+            }
+
+            function loadDraft() {
+                try {
+                    const raw = localStorage.getItem(DRAFT_KEY);
+                    if (!raw) return;
+                    const d = JSON.parse(raw);
+                    ["fullname", "usn", "email", "phone", "dob", "department", "semester", "emergency_phone", "portfolio_url", "address"].forEach(function (k) {
+                        if (d[k]) $("#" + k).val(d[k]);
+                    });
+                    if (d.gender) $('input[name="gender"][value="' + d.gender + '"]').prop("checked", true);
+                    if (d.mode) $('input[name="mode"][value="' + d.mode + '"]').prop("checked", true);
+                    if (Array.isArray(d.tracks)) {
+                        $('input[name="tracks[]"]').prop("checked", false);
+                        d.tracks.forEach(function (t) {
+                            $('input[name="tracks[]"][value="' + t + '"]').prop("checked", true);
+                        });
+                    }
+                    $("#draftStatus").text("Restored saved draft");
+                } catch (e) {}
+            }
+
+            loadDraft();
+            updateProgress();
+            updateTrackCount();
+            updateAddressCount();
+
+            $("#usn").on("input", function () {
+                this.value = this.value.toUpperCase();
+            });
+
+            $("#phone, #emergency_phone").on("input", function () {
+                this.value = this.value.replace(/\D/g, "").slice(0, 10);
+            });
+
+            $("#address").on("input", updateAddressCount);
+            $('input[name="tracks[]"]').on("change", function () {
+                updateTrackCount();
+                saveDraft();
+            });
+
+            $("#regForm").on("input change", "input, select, textarea", function () {
+                if (this.id) validateField(this.id);
+                updateProgress();
+                saveDraft();
+            });
+
+            $("#fillSampleBtn").on("click", function () {
+                $("#fullname").val("Chandan R S");
+                $("#usn").val("1BI24CS035");
+                $("#email").val("chandan.rs@example.com");
+                $("#phone").val("9876543210");
+                $("#dob").val("2005-05-14");
+                $("#department").val("Computer Science & Engineering");
+                $("#semester").val("4th Semester");
+                $("#emergency_phone").val("9876501234");
+                $("#portfolio_url").val("https://github.com/Chandan-14r");
+                $("#address").val("12th Main, Indiranagar, Bengaluru, Karnataka 560038");
+                $('input[name="gender"][value="Male"]').prop("checked", true);
+                $('input[name="mode"][value="In-Person"]').prop("checked", true);
+                $('input[name="tracks[]"]').prop("checked", false);
+                $('input[name="tracks[]"][value="Full-Stack Web"], input[name="tracks[]"][value="AI & Machine Learning"]').prop("checked", true);
+
+                requiredIds.concat(["emergency_phone", "portfolio_url"]).forEach(validateField);
+                updateProgress();
+                updateTrackCount();
+                updateAddressCount();
+                saveDraft();
+            });
+
+            $("#clearFormBtn").on("click", function () {
+                $("#regForm")[0].reset();
                 $(".error-msg").text("");
+                $("input, select, textarea").removeClass("input-valid input-invalid");
+                try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+                updateProgress();
+                updateTrackCount();
+                updateAddressCount();
+                $("#draftStatus").text("Form cleared");
+            });
 
-                const name = $("#fullname").val().trim();
-                const usn = $("#usn").val().trim();
-                const email = $("#email").val().trim();
-                const phone = $("#phone").val().trim();
-                const dob = $("#dob").val();
-                const dept = $("#department").val();
-                const address = $("#address").val().trim();
+            $("#regForm").on("submit", function (e) {
+                let allValid = true;
+                requiredIds.concat(["emergency_phone", "portfolio_url"]).forEach(function (id) {
+                    if (!validateField(id)) allValid = false;
+                });
 
-                if (name.length < 3) {
-                    $("#fullname").next(".error-msg").text("Enter a valid full name.");
-                    isValid = false;
-                }
-                if (usn === "") {
-                    $("#usn").next(".error-msg").text("USN is required.");
-                    isValid = false;
-                }
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    $("#email").next(".error-msg").text("Enter a valid email address.");
-                    isValid = false;
-                }
-                if (!/^\d{10}$/.test(phone)) {
-                    $("#phone").next(".error-msg").text("Enter a valid 10-digit phone number.");
-                    isValid = false;
-                }
-                if (!dob) {
-                    $("#dob").next(".error-msg").text("Please select your date of birth.");
-                    isValid = false;
-                }
-                if (dept === "") {
-                    $("#department").next(".error-msg").text("Please select a department.");
-                    isValid = false;
-                }
-                if (address.length < 5) {
-                    $("#address").next(".error-msg").text("Please enter your address.");
-                    isValid = false;
-                }
-
-                if (!isValid) {
+                if (!allValid) {
                     e.preventDefault();
+                    const $firstInvalid = $(".input-invalid").first();
+                    if ($firstInvalid.length) $firstInvalid.focus();
+                } else {
+                    try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
                 }
             });
         });
