@@ -1,13 +1,12 @@
 :root {
-    --bg-start: #eef2ff;
-    --bg-mid: #f8fafc;
-    --bg-end: #e2e8f0;
+    --bg-canvas: #090d1a;
     --surface: #ffffff;
     --surface-muted: #f8fafc;
-    --navy: #0f172a;
-    --navy-accent: #1e3a8a;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
+    --navy: #1e1b4b;
+    --navy-mid: #312e81;
+    --navy-accent: #1d4ed8;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
     --text: #0f172a;
     --text-muted: #475569;
     --border: #cbd5e1;
@@ -26,15 +25,19 @@
 }
 
 body {
-    background:
-        radial-gradient(circle at 12% 18%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
-        linear-gradient(135deg, var(--bg-start) 0%, var(--bg-mid) 55%, var(--bg-end) 100%);
+    background-color: var(--bg-canvas);
+    background-image:
+        radial-gradient(circle at 14% 16%, rgba(99, 102, 241, 0.28) 0%, transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 80% 86%, rgba(16, 185, 129, 0.18) 0%, transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 2rem 1rem;
+    padding: 2.25rem 1rem;
     color: var(--text);
 }
 
@@ -82,16 +85,15 @@ body {
     width: 100%;
     max-width: 760px;
     border-radius: 18px;
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 28px 70px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(148, 163, 184, 0.16);
     overflow: hidden;
-    border: 1px solid var(--border-subtle);
     animation: card-enter 440ms var(--ease-out) both;
 }
 
 .form-header, .receipt-banner {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-accent) 100%);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 52%, var(--navy-accent) 100%);
     color: #ffffff;
-    padding: 1.8rem 2rem 1.45rem;
+    padding: 1.85rem 2rem 1.5rem;
     position: relative;
 }
 
