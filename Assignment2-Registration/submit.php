@@ -64,7 +64,12 @@ $verifyHash = strtoupper(substr(hash('sha256', $regId . "|" . $usn . "|" . $time
             </div>
         <?php else: ?>
             <header class="receipt-banner">
-                <span class="status-pill">Registration Successful</span>
+                <span class="status-pill">
+                    <svg class="check-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 13l4 4L19 7" />
+                    </svg>
+                    Registration Successful
+                </span>
                 <h2>Application Confirmation Slip</h2>
                 <div class="receipt-meta">
                     <span>Reference ID: <strong id="refIdText"><?php echo $regId; ?></strong></span>

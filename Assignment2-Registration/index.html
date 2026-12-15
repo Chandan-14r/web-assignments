@@ -12,7 +12,7 @@
         <header class="form-header">
             <div class="header-top">
                 <div>
-                    <span class="portal-badge">Academic Portal 2026</span>
+                    <span class="portal-badge"><span class="portal-dot"></span>Academic Portal 2026</span>
                     <h2>Student Course &amp; Event Registration</h2>
                     <p>Fill out your details below to generate an instant verification slip</p>
                 </div>
@@ -154,9 +154,13 @@
                 <small class="error-msg" aria-live="polite"></small>
             </div>
 
-            <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Submit Application</span>
+            </button>
         </form>
     </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
         $(function () {
@@ -223,8 +227,19 @@
 
                 const pct = Math.round((validCount / requiredIds.length) * 100);
                 $("#progressCount").text(validCount + " / " + requiredIds.length);
-                $("#progressFill").css("transform", "scaleX(" + (pct / 100) + ")");
+                $("#progressFill").css("transform", "scaleX(" + (pct / 100) + ")").toggleClass("is-complete", pct === 100);
+                $(".progress-badge").toggleClass("is-complete", pct === 100);
                 $("#progressBar").attr("aria-valuenow", pct);
+            }
+
+            let toastTimer;
+            function showToast(message) {
+                const $t = $("#toast");
+                $t.text(message).addClass("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    $t.removeClass("show");
+                }, 2200);
             }
 
             function updateTrackCount() {
@@ -325,6 +340,7 @@
                 updateTrackCount();
                 updateAddressCount();
                 saveDraft();
+                showToast("Sample student data filled");
             });
 
             $("#clearFormBtn").on("click", function () {
@@ -336,6 +352,7 @@
                 updateTrackCount();
                 updateAddressCount();
                 $("#draftStatus").text("Form cleared");
+                showToast("Form cleared");
             });
 
             $("#regForm").on("submit", function (e) {
@@ -347,8 +364,16 @@
                 if (!allValid) {
                     e.preventDefault();
                     const $firstInvalid = $(".input-invalid").first();
-                    if ($firstInvalid.length) $firstInvalid.focus();
+                    if ($firstInvalid.length) {
+                        const $group = $firstInvalid.closest(".form-group");
+                        $group.removeClass("shake");
+                        void $group[0].offsetWidth;
+                        $group.addClass("shake");
+                        $firstInvalid.focus();
+                    }
+                    showToast("Please fix highlighted fields");
                 } else {
+                    $("#submitBtn").addClass("is-loading").find(".btn-label").text("Generating Slip...");
                     try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
                 }
             });
