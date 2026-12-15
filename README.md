@@ -5,6 +5,7 @@ This repository contains two web assignments deployed on Render:
 ## Live Websites
 
 - **Assignment 1 — Portfolio (Static Site):** https://assignment1-portfolio-n181.onrender.com/
+  - **Main Portfolio (Vercel):** https://my-portfolio-rho-olive-14.vercel.app ([GitHub Repo](https://github.com/Chandan-14r/MyPortfolio))
 - **Assignment 2 — Student Registration Portal (PHP / Docker Web Service):** https://assignment2-registration.onrender.com/
 
 ## Project Structure
